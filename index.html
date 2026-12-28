@@ -440,9 +440,14 @@
   }
   @media (min-width: 901px) {
     .about { padding-top: 100px; }
-    .about-overview { display: grid; grid-template-columns: 40% 60%; }
-    .about-brand { font-size: 68px; line-height: 1; letter-spacing: .07em; }
-    .about-intro { margin: 0 0 66px; }
+    .about-overview {
+      display: grid;
+      grid-template-columns: 40% 60%;
+      align-items: center;
+      margin-bottom: 66px;
+    }
+    .about-brand { font-size: 68px; line-height: 1; letter-spacing: .07em; margin-bottom: 0; }
+    .about-intro { margin: 0; }
     .about-intro p { font-size: 14px; line-height: 2; color: #42434a; }
   }
   @media (max-width: 1050px) {
