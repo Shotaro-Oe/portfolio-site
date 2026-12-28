@@ -273,7 +273,7 @@
   }
   .work-grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 24px;
   }
   .work-card {
@@ -900,7 +900,7 @@
   .reveal.visible { opacity: 1; transform: translateY(0); }
 
   /* ===== Responsive ===== */
-  @media (max-width: 900px) {
+  @media (max-width: 640px) {
     .work-grid { grid-template-columns: 1fr; }
   }
   /* ===== Hamburger / Mobile Nav ===== */
@@ -1084,7 +1084,7 @@
       <span class="section-label">Works</span>
     </div>
     <div class="work-grid">
-      <!-- works.html の先頭4作品を JS で動的挿入 -->
+      <!-- works.html のピックアップ4作品を JS で動的挿入 -->
     </div>
     <div class="works-more reveal">
       <a href="works.html">
@@ -1415,7 +1415,7 @@
 
   applyLang(localStorage.getItem('lang') || 'jp');
 
-  // ===== Index: 最新4作品を works.html から動的取得 =====
+  // ===== Index: ピックアップ4作品を works.html から動的取得 =====
   (async () => {
     const grid = document.querySelector('#works .work-grid');
     try {
@@ -1423,12 +1423,17 @@
       if (!res.ok) throw new Error('fetch failed');
       const html = await res.text();
       const doc = new DOMParser().parseFromString(html, 'text/html');
-      const latest = Array.from(doc.querySelectorAll('.work-card')).slice(0, 4);
-      if (latest.length === 0) throw new Error('no cards');
-
-      // グリッドを差し替え
-      grid.innerHTML = '';
-      latest.forEach(c => grid.appendChild(document.importNode(c, true)));
+      // 左上から順に「28」、神戸観光タクシー採用PV、「Yellow」、「Run Away」
+      const featuredIds = ['Dx5R8AyqW6o', '6NUUu_5wL80', 'hF4R6-bfg7M', '3qnQYad0hQ0'];
+      const cards = Array.from(doc.querySelectorAll('.work-card'));
+      const featured = featuredIds.map(id =>
+        cards.find(card => card.querySelector(`.watch-btn[href="work.html?id=${id}"]`))
+      );
+      // 掲載終了の作品があれば、その枠だけ一覧の先頭から補う
+      const remaining = cards.filter(card => !featured.includes(card));
+      const selected = featured.map(card => card || remaining.shift()).filter(Boolean);
+      if (!selected.length) throw new Error('no cards');
+      grid.replaceChildren(...selected.map(card => document.importNode(card, true)));
 
       // カード全体クリック & メンバー名表示
       grid.querySelectorAll('.work-card').forEach(card => {
