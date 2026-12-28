@@ -428,6 +428,26 @@
     line-height: 2.2;
     color: #4a4a6a;
   }
+  .about-intro strong {
+    display: block;
+    margin-bottom: 19px;
+    font-size: clamp(18px, 2vw, 21px);
+    line-height: 1.75;
+    font-weight: 500;
+    letter-spacing: .04em;
+    color: #171717;
+    text-wrap: balance;
+  }
+  @media (min-width: 901px) {
+    .about { padding-top: 100px; }
+    .about-overview { display: grid; grid-template-columns: 40% 60%; }
+    .about-brand { font-size: 68px; line-height: 1; letter-spacing: .07em; }
+    .about-intro { margin: 0 0 66px; }
+    .about-intro p { font-size: 14px; line-height: 2; color: #42434a; }
+  }
+  @media (max-width: 1050px) {
+    .about-intro br { display: none; }
+  }
   .about-member-label {
     font-size: 10px;
     letter-spacing: 0.4em;
@@ -1103,9 +1123,11 @@
     <div class="section-head reveal">
       <span class="section-label">About</span>
     </div>
-    <div class="about-brand reveal">Launch.</div>
-    <div class="about-intro reveal">
-      <p>ロケットの打ち上げを支える管制室のように、<br>立場の異なるメンバーがひとつの目標に向かって全力を注ぐ。<br><br>結果だけでなく、そこに至る過程も大切にしたい。<br>「Launch.」はそんな思いで皆さんと映像を制作します。<br><br>大阪を拠点に、MV・企業PR映像など、企画・撮影・編集まで一貫して対応します。</p>
+    <div class="about-overview">
+      <div class="about-brand reveal">Launch.</div>
+      <div class="about-intro reveal">
+        <p><strong>大阪を拠点に、MVや企業PR映像をつくる<br>映像制作チームです。</strong>ロケットの打ち上げを支える管制室のように、<br>それぞれの持ち場から、ひとつの目標に向かう。<br>企画から撮影、編集まで、皆さんと一緒につくる過程も大切にしています。</p>
+      </div>
     </div>
     <div class="about-member-label reveal">Member</div>
     <div class="about-members">
@@ -1343,9 +1365,12 @@
 
     // About
     const aboutIntro = document.querySelector('.about-intro p');
-    if (aboutIntro) aboutIntro.innerHTML = isEN
-      ? 'Like a mission control room behind a rocket launch,<br>members with different roles give everything to a single goal.<br><br>We value not only the result, but the process that leads to it.<br>That is the spirit in which Launch. creates films with you.<br><br>Based in Osaka, we handle music videos, corporate PR films, and more — from planning and shooting to editing.'
-      : 'ロケットの打ち上げを支える管制室のように、<br>立場の異なるメンバーがひとつの目標に向かって全力を注ぐ。<br><br>結果だけでなく、そこに至る過程も大切にしたい。<br>「Launch.」はそんな思いで皆さんと映像を制作します。<br><br>大阪を拠点に、MV・企業PR映像など、企画・撮影・編集まで一貫して対応します。';
+    if (aboutIntro) {
+      aboutIntro.dataset.jp ??= aboutIntro.innerHTML;
+      aboutIntro.innerHTML = isEN
+        ? '<strong>We’re an Osaka-based film team creating music videos and corporate films.</strong>Like a mission control team supporting a rocket launch, we each play a different role and share one goal. We value working with you at every step, from planning and filming through editing.'
+        : aboutIntro.dataset.jp;
+    }
 
     const bios = document.querySelectorAll('.about-member-bio');
     const biosEN = [
